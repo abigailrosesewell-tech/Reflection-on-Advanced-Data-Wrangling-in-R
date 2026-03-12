@@ -1,0 +1,10 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Reflection on Advanced Data Wrangling"
+
+format:
+  html:
+    theme: cosmo
