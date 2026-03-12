@@ -1,0 +1,97 @@
+---
+title: "M06-Reflection Essay-Advanced Data Wrangling"
+author: "Abigail Sewell"
+date: today
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: false
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Question 1
+
+#### Summarize what you learned about Tidyverse tricks presented in Step 1 by focusing on the new things you learned that were not dealt with in M05.
+
+> In the “Ten Tremendous Tricks in the Tidyverse” video, I learned several new Tidyverse techniques that were not covered in Module 5. One of the main things I learned was how to use across to apply the same function to multiple columns at once. I also learned more about pivot_longer and pivot_wider for reshaping data. Another new concept was using case_when to create conditional variables more clearly. I was also introduced to nest and unnest, which allow you to work with grouped data in more advanced ways. The video showed me how to write more efficient and organized code using the Tidyverse.
+
+## Question 2
+
+#### What do you think about David Robinson's impromptu screencast performance in Step 2?  How much were you able to understand?
+
+> I thought David Robinson’s impromptu screencast was really impressive. Even though it wasn’t scripted, he was able to clearly explain his thought process while analyzing the European energy data. I liked how he talked through each step and showed how he makes decisions when cleaning and exploring data in real time. I was able to understand most of what he was doing, especially the data wrangling and visualization parts. Some of the more advanced coding and quick problem solving moments were a little harder to follow because he moved fast, but overall I understood the main ideas.
+
+## Question 3
+
+#### In Step 3, you saw two videos, one showing initial data cleaning and the other showing further cleaning. Describe the two processes. What are the big differences between the two? How do the differences result in the differences in final sample size? 
+
+> In Step 3, the first video showed the basic data cleaning process. This included organizing the data, fixing variable names, removing obvious errors, and getting rid of missing or messy values. The main goal was just to make the dataset usable and ready for analysis. The second video went further and cleaned the data in a more specific way. It applied stricter filters and removed more observations that didn’t fully meet the requirements for the analysis. This step focused more on narrowing the data down to exactly what was needed. The big difference is that the first cleaning step was more general, while the second was more selective.
+
+## Question 4
+
+#### In Step 4, you learned how to create an Revealjs presentation. What's your impression of the Revealjs presentation? Describe its capabilities as you learned from the video. What are its strengths and weaknesses compared with PPT?
+
+> After watching the video, I was really impressed with Revealjs in Quarto. You can control transitions, themes, layouts, bullet points, and add speaker notes, as well as so much more. It seems more flexible than I expected, and you can customize the design to make it look professional. One big advantage is that it works directly with R, so you can include code, data analysis, and graphs in your slides which is especially easy with Copilot. That makes it really useful for data presentations. You can also publish it easily online. Compared to PowerPoint, Revealjs is better for technical and data-focused presentations, but it can be harder to learn at first. PowerPoint is easier to use and quicker for simple design changes. Overall, Revealjs is stronger for data work, while PowerPoint is simpler for general presentations.
+
+## Question 5
+
+#### In **Step 5**, you were asked to create a Revealjs presentation. Provide a link to the presentation you published on the web.  Briefly describe what the presentation is about. What did you learn about the Revealjs presentation from the experience? 
+
+> Link: **Your site is live at <https://abigailrosesewell-tech.github.io/Sewell-Abigail-website-project-proposal/>**
+>
+> I just wanted to make an example presentation so I could test out the different features of this programming. I learned that R Studio (which I felt more comfortable using rather than Positron) has so many features we have not even looked at quite yet in class. The possibilities feel endless as to what I am able to do with the coding.
+
+## Question 6
+
+#### My advanced wrangling lecture in **Step 6** introduced new concepts not covered in M05, such as joining relational databases. Pick three of them, describe when to use them, and give one coding example along with an output for each function. To clarify, you are expected to do literate programming by weaving your narratives with the code.
+
+> First, We use left_join when we want to keep all rows from the first dataset and bring in matching information from the second dataset. If there is no match, the new columns will show NA. This is useful when your main dataset should not lose any observations.
+
+```{r}
+
+library(tidyverse)
+
+students <- tibble( id = c(1, 2, 3), name = c("Abby", "Prof Jung", "Mia") )
+
+scores <- tibble( id = c(1, 2), score = c(90, 85) )
+
+left_join(students, scores, by = "id")
+```
+
+> We use inner_join when we only want rows that show in both datasets. This is useful when we only care about complete matches.
+
+```{r}
+inner_join(students, scores, by = "id")
+```
+
+> We use full_join when we want to keep all rows from both datasets. This is helpful when combining two databases and we do not want to lose any information.
+
+```{r}
+extra_scores <- tibble(
+  id = c(2, 3, 4),
+  score = c(85, 88, 92)
+)
+
+full_join(students, extra_scores, by = "id")
+```
+
+## Question 7
+
+#### Data wrangling is like laying a foundation/basement for a building, while visualization is building a structure above the basement. Working in a basement is not a glamorous job at all. No one notices it; people will see what they can see above the ground and judge it, but without the hard work you did in the basement, the building will never stand well. Besides, wrangling is hard. You learned dplyr and tidyr in this module, but there is still more to learn in M07 and M08. What did you like the most about working with the tools you learned in this module? Elaborate on your point. 
+
+> What I liked most about working with dplyr and tidyr is that they made data cleaning feel less confusing. At first, wrangling data can feel messy and overwhelming, but these tools helped me break everything into small, clear steps. I liked that the code is easy to read. I especially liked using the pipe because it makes everything flow together in a clean way. Instead of writing separate lines and getting lost, I could connect steps and see the process clearly. When the data is cleaned well, everything else becomes easier and looks better. It made me appreciate the behind the scenes work a lot more.
+
+## Question 8
+
+#### What seems to be the challenge, if any, for you when you try to master the wrangling tools? How may you be able to overcome the challenge? Let me share a little bit about my learning journey. The first time I saw David Robinson's performance, I was so impressed that I paused the video and typed his code. It took all day to type the code. That experience was very helpful, but I realized that I could shorten my learning curve by focusing on the basics. I couldn't understand a lot of the tools he was using. So, I tried to study those packages in Tidyverse and watch his video once in a while to check how much I improved. I found this method very effective. Thus, I believe that you will be ready to absorb online resources like YouTube much more effectively once you finish this program. Hope this experience helps you.
+
+> One challenge I have when learning wrangling tools is remembering all the different functions and knowing when to use them. There are a lot of commands in dplyr and tidyr, and sometimes I understand them during class, but it’s harder to use them on my own. It can also be overwhelming when watching someone code quickly because they move faster than I can fully follow. To get better, I think it’s important to focus on the basics first. If I really understand the main functions like filtering, grouping, and reshaping data, everything else will feel easier. Practicing more and typing out code myself helps a lot.
+
+## Question 9
+
+#### Publish this report to a web page (preferably on GitHub Pages) and add the URL to your qmd file so that your HTML file will have the link to the website.
